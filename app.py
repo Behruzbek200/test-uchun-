@@ -10,7 +10,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Monetag saytni tasdiqlash meta-tegi -->
-    <meta name="monetag" content="0c388b929e22b84b8f65ae0003d5445e">
+    <meta name="monetag" content="fe2c115d96a307465af34ad95734a5f7">
     <title>Kompyuter tarmoqlari</title>
     <style>
         body {
@@ -57,7 +57,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }
     </style>
 
-    <!-- SHU YERGA MONETAG (yoki boshqa tarmoq) BERGAN <script> REKLAMA KODINI QO'YING -->
+    <!-- SHU YERGA MONETAG BERGAN <script> REKLAMA KODINI QO'YING -->
 
 </head>
 <body>
@@ -88,4 +88,4 @@ importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')"""
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port)
-  
+    
