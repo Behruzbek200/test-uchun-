@@ -3,89 +3,89 @@ from flask import Flask, Response, render_template_string
 
 app = Flask(__name__)
 
-# HTML shablon (asosiy sahifa)
+# 1. Service Worker (sw.js) - Sayt yopiq bo'lsa ham push-bildirishnoma ishlashi uchun
+SW_CONTENT = """self.options = {
+    "domain": "3nbf4.com",
+    "zoneId": 12509991
+}
+self.lary = ""
+importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw');
+"""
+
+@app.route("/sw.js")
+def service_worker():
+    return Response(SW_CONTENT, mimetype="application/javascript")
+
+
+# 2. Asosiy sahifa (HTML) - MultiTag skripti ulangan
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Monetag saytni tasdiqlash meta-tegi -->
-    <meta name="monetag" content="fe2c115d96a307465af34ad95734a5f7">
-    <title>Kompyuter tarmoqlari</title>
+    <title>Ma'lumotlar bazasi</title>
+
+    <!-- Monetag MultiTag skripti -->
+    <script src="https://quge5.com/88/tag.min.js" data-zone="324905" async data-cfasync="false"></script>
+
     <style>
         body {
             font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
+            background: #f4f6f9;
             margin: 0;
-            background-color: #f4f6f9;
-            color: #222;
-            text-align: center;
             padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
         }
         .card {
-            background: #fff;
+            background: #ffffff;
             padding: 30px;
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            max-width: 420px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
             width: 100%;
+            text-align: center;
         }
         h1 {
-            font-size: 22px;
+            color: #222;
             margin-bottom: 10px;
         }
         p {
-            font-size: 15px;
             color: #555;
-            line-height: 1.5;
-        }
-        .btn {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 12px 24px;
-            background: #007bff;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            cursor: pointer;
-            text-decoration: none;
+            line-height: 1.6;
         }
     </style>
-
-    <!-- SHU YERGA MONETAG BERGAN <script> REKLAMA KODINI QO'YING -->
-
 </head>
 <body>
     <div class="card">
-        <h1>Sayt muvaffaqiyatli ishlayapti</h1>
-        <p>Push bildirishnomalar va reklama tizimi ulangan. Agar brauzer ruxsat so'rasa, <b>Allow</b> tugmasini bosing.</p>
-        <button class="btn" onclick="location.reload()">Sahifani yangilash</button>
+        <h1>Xush kelibsiz!</h1>
+        <p>Saytingiz muvaffaqiyatli ishlamoqda va Monetag reklama tizimiga ulangan.</p>
     </div>
+
+    <!-- Service Worker (sw.js) ni brauzerda ro'yxatdan o'tkazish -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(function(reg) {
+                    console.log('SW registered:', reg.scope);
+                })
+                .catch(function(err) {
+                    console.log('SW error:', err);
+                });
+        }
+    </script>
 </body>
 </html>
 """
 
-@app.route('/')
+@app.route("/")
 def index():
     return render_template_string(HTML_TEMPLATE)
 
-# Monetag Push Notifications uchun Service Worker (/sw.js)
-@app.route('/sw.js')
-def service_worker():
-    js_code = """self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 11991413
-}
-self.lary = ""
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')"""
-    return Response(js_code, mimetype='application/javascript')
 
-if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
-    app.run(host='0.0.0.0', port=port)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
     
