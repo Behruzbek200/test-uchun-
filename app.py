@@ -17,7 +17,7 @@ def service_worker():
     return Response(SW_CONTENT, mimetype="application/javascript")
 
 
-# 2. Asosiy sahifa (HTML) - MultiTag skripti ulangan
+# 2. Asosiy sahifa (HTML) - Faqat Push skripti ulangan (Popunder/MultiTag olib tashlangan)
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -25,8 +25,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ma'lumotlar bazasi</title>
 
-    <!-- Monetag MultiTag skripti -->
-    <script src="https://quge5.com/88/tag.min.js" data-zone="324905" async data-cfasync="false"></script>
+    <!-- Monetag Push Notifications skripti -->
+    <script src="https://5gvci.com/act/files/tag.min.js?z=12513184" data-cfasync="false" async></script>
 
     <style>
         body {
@@ -61,7 +61,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <body>
     <div class="card">
         <h1>Xush kelibsiz!</h1>
-        <p>Saytingiz muvaffaqiyatli ishlamoqda va Monetag reklama tizimiga ulangan.</p>
+        <p>Saytingiz muvaffaqiyatli ishlamoqda va Monetag Push tizimiga ulangan.</p>
     </div>
 
     <!-- Service Worker (sw.js) ni brauzerda ro'yxatdan o'tkazish -->
